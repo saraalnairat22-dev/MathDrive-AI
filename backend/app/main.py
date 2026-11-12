@@ -13,6 +13,7 @@ app.add_middleware(
         "http://127.0.0.1:5173",
         "http://localhost:5174",
         "http://127.0.0.1:5174",
+        "https://mathdrive-ai-frontend.onrender.com",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -27,12 +28,10 @@ def root():
     }
 @app.websocket("/ws/telemetry")
 async def telemetry_socket(websocket: WebSocket):
-
     await websocket.accept()
     try:
         while True:
             message = await websocket.receive_text()
-
             await websocket.send_json({
                 "type": "telemetry_echo",
                 "message": message
